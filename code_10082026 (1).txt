@@ -1,0 +1,51 @@
+====================================================================
+DESAFÍO 2: SISTEMA DE ALERTAS DE CAPACIDAD DE INVENTARIO
+====================================================================
+
+📋 DICCIONARIO DE VARIABLES
+--------------------------------------------------------------------
+TIPO            NOMBRE                DESCRIPCIÓN                     TIPO DE DATO
+--------------------------------------------------------------------
+Entrada         stockActual           Unidades físicas en bodega       Número entero
+Entrada         stockMinimo           Stock mínimo de seguridad        Número entero
+Entrada         capacidadMaxima       Máximo en el estante             Número entero
+Salida          requiereAuditoría     ¿Hay anomalía en el inventario?  Booleano
+
+
+📝 PSEUDOCÓDIGO
+--------------------------------------------------------------------
+Algoritmo EvaluarEstadoInventario
+    // BLOQUE DE ENTRADA
+    Escribir "Ingrese el stock actual:"
+    Leer stockActual
+    Escribir "Ingrese el stock mínimo de seguridad:"
+    Leer stockMinimo
+    Escribir "Ingrese la capacidad máxima del estante:"
+    Leer capacidadMaxima
+    
+    // BLOQUE DE PROCESO (sin usar condicionales)
+    requiereAuditoria = (stockActual <= stockMinimo) O (stockActual > capacidadMaxima)
+    
+    // BLOQUE DE SALIDA
+    Escribir requiereAuditoria
+FinAlgoritmo
+
+
+✅ PRUEBA DE ESCRITORIO
+--------------------------------------------------------------------
+ESCENARIO A: Actual=15  |  Mínimo=20  |  Máximo=100
+  (15 <= 20  -> Verdadero)  O  (15 > 100  -> Falso)
+  -> RESULTADO: Verdadero  ✅  (Coincide con lo esperado)
+
+ESCENARIO B: Actual=50  |  Mínimo=20  |  Máximo=100
+  (50 <= 20  -> Falso)  O  (50 > 100  -> Falso)
+  -> RESULTADO: Falso  ✅  (Coincide con lo esperado)
+
+
+📊 DIAGRAMA DE FLUJO (descripción para dibujar)
+--------------------------------------------------------------------
+Inicio -> Entrada(stockActual, stockMinimo, capacidadMaxima)
+       -> Evaluar: (actual <= mínimo) O (actual > máximo)
+       -> Guardar resultado en requiereAuditoria
+       -> Mostrar resultado
+       -> Fin

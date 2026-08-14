@@ -1,0 +1,72 @@
+====================================================================
+DESAFÍO 1: COSTEO Y FIJACIÓN DE PRECIO BASE
+====================================================================
+
+📋 DICCIONARIO DE VARIABLES Y CONSTANTES
+--------------------------------------------------------------------
+TIPO            NOMBRE                DESCRIPCIÓN                     TIPO DE DATO
+--------------------------------------------------------------------
+Constante       PORCENTAJE_IVA        Impuesto fijo (19%)             Número decimal
+Entrada         nombreProducto        Nombre del producto              Texto
+Entrada         costoBase             Valor de compra/fabricación      Número entero
+Entrada         porcentajeGanancia    % de ganancia esperado           Número decimal
+Salida          valorGanancia         Monto de ganancia calculada      Número entero
+Salida          subtotal              Costo base + ganancia            Número entero
+Salida          valorIVA              Impuesto calculado               Número entero
+Salida          precioFinal           Precio final al público          Número entero
+
+
+📝 PSEUDOCÓDIGO
+--------------------------------------------------------------------
+Algoritmo CalcularPrecioProducto
+    // Constante sin números mágicos
+    Constante PORCENTAJE_IVA = 19
+    
+    // BLOQUE DE ENTRADA
+    Escribir "Ingrese el nombre del producto:"
+    Leer nombreProducto
+    Escribir "Ingrese el costo base del producto:"
+    Leer costoBase
+    Escribir "Ingrese el porcentaje de ganancia esperado:"
+    Leer porcentajeGanancia
+    
+    // BLOQUE DE PROCESO
+    valorGanancia = costoBase * (porcentajeGanancia / 100)
+    subtotal = costoBase + valorGanancia
+    valorIVA = subtotal * (PORCENTAJE_IVA / 100)
+    precioFinal = subtotal + valorIVA
+    
+    // BLOQUE DE SALIDA
+    Escribir "====================================="
+    Escribir "         RECIBO DE PRODUCTO"
+    Escribir "Producto: ", nombreProducto
+    Escribir "Costo base: $", costoBase
+    Escribir "Ganancia (", porcentajeGanancia, "%): $", valorGanancia
+    Escribir "Subtotal: $", subtotal
+    Escribir "IVA (", PORCENTAJE_IVA, "%): $", valorIVA
+    Escribir "PRECIO FINAL: $", precioFinal
+    Escribir "====================================="
+FinAlgoritmo
+
+
+✅ PRUEBA DE ESCRITORIO
+--------------------------------------------------------------------
+Datos de prueba: Costo base = $50.000  |  Ganancia = 25%
+
+valorGanancia  = 50.000 * 0,25 = $12.500
+subtotal       = 50.000 + 12.500 = $62.500
+valorIVA       = 62.500 * 0,19 = $11.875
+precioFinal    = 62.500 + 11.875 = $74.375
+
+✅ Resultado esperado: $74.375  ->  ¡Coincide perfectamente!
+
+
+📊 DIAGRAMA DE FLUJO (descripción para dibujar)
+--------------------------------------------------------------------
+Inicio -> Entrada(nombre, costoBase, %Ganancia)
+       -> Calcular ganancia
+       -> Calcular subtotal
+       -> Calcular IVA
+       -> Calcular precio final
+       -> Mostrar recibo completo
+       -> Fin

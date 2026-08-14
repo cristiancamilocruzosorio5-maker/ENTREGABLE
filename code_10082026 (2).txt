@@ -1,0 +1,70 @@
+====================================================================
+DESAFÍO 3: VIABILIDAD DE PEDIDO MAYORISTA
+====================================================================
+
+📋 DICCIONARIO DE VARIABLES Y CONSTANTES
+--------------------------------------------------------------------
+TIPO            NOMBRE                DESCRIPCIÓN                     TIPO DE DATO
+--------------------------------------------------------------------
+Constante       CAPACIDAD_TRANSPORTE  Peso máximo permitido (750 kg)   Número entero
+Entrada         precioUnitario        Valor por cada unidad            Número entero
+Entrada         pesoUnitario          Peso en kg por unidad            Número decimal
+Entrada         cantidadSolicitada    Unidades que pide el cliente     Número entero
+Entrada         saldoDisponible       Dinero disponible del cliente    Número entero
+Salida          esPedidoViable        ¿Se puede despachar el pedido?   Booleano
+
+
+📝 PSEUDOCÓDIGO
+--------------------------------------------------------------------
+Algoritmo EvaluarViabilidadPedido
+    // Constante
+    Constante CAPACIDAD_TRANSPORTE = 750
+    
+    // BLOQUE DE ENTRADA
+    Escribir "Ingrese el precio unitario del producto:"
+    Leer precioUnitario
+    Escribir "Ingrese el peso en kg de cada unidad:"
+    Leer pesoUnitario
+    Escribir "Ingrese la cantidad de unidades solicitadas:"
+    Leer cantidadSolicitada
+    Escribir "Ingrese el saldo disponible del cliente:"
+    Leer saldoDisponibleCliente
+    
+    // BLOQUE DE PROCESO (una sola línea como se pidió)
+    esPedidoViable = (cantidadSolicitada > 50) Y 
+                     ((precioUnitario * cantidadSolicitada) <= saldoDisponibleCliente) Y 
+                     ((pesoUnitario * cantidadSolicitada) <= CAPACIDAD_TRANSPORTE)
+    
+    // BLOQUE DE SALIDA
+    Escribir esPedidoViable
+FinAlgoritmo
+
+
+✅ PRUEBA DE ESCRITORIO
+--------------------------------------------------------------------
+Datos de prueba:
+  Precio unitario = $1.000  |  Peso unitario = 15 kg
+  Cantidad = 60 unidades    |  Saldo disponible = $100.000
+
+Condición 1: Cantidad > 50
+  60 > 50  ->  VERDADERO
+
+Condición 2: Costo total <= Saldo disponible
+  Costo = 1.000 × 60 = $60.000
+  $60.000 <= $100.000  ->  VERDADERO
+
+Condición 3: Peso total <= 750 kg
+  Peso = 15 kg × 60 = 900 kg
+  900 kg <= 750 kg  ->  FALSO
+
+Evaluación final: VERDADERO Y VERDADERO Y FALSO  ->  FALSO  ✅
+(Coincide exactamente con lo esperado)
+
+
+📊 DIAGRAMA DE FLUJO (descripción para dibujar)
+--------------------------------------------------------------------
+Inicio -> Entrada(precioUnitario, pesoUnitario, cantidad, saldo)
+       -> Evaluar las 3 condiciones juntas en una sola línea
+       -> Guardar resultado en esPedidoViable
+       -> Mostrar resultado
+       -> Fin
